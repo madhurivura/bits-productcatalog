@@ -1,9 +1,10 @@
-package com.example.productcatalog;
+package com.example.productcatalog.Entity;
 
 
 import jakarta.persistence.*;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.JoinColumn;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -27,11 +28,16 @@ public class Product {
     @Column
     private boolean is_active = true;
 
-    @Column
+    @CreationTimestamp
+    @Column(updatable = false)
     private LocalDateTime created_at;
 
+    @UpdateTimestamp
     @Column
     private LocalDateTime updated_at;
+
+    @OneToMany
+    @JoinColumn(name="category_id", referencedColumnName = "id")
 
     public Long getId() {
         return id;
@@ -88,19 +94,5 @@ public class Product {
     public void setUpdated_at(LocalDateTime updated_at) {
         this.updated_at = updated_at;
     }
-
-    @Override
-    public String toString() {
-        return  "id=" + id +
-                ", name='" + name + '\'' +
-                ", price=" + price +
-                ", category_id=" + category_id +
-                ", is_active=" + is_active +
-                ", created_at=" + created_at +
-                ", updated_at=" + updated_at +
-                '}';
-    }
-
-
 
 }

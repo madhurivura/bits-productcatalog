@@ -1,7 +1,9 @@
-package com.example.productcatalog;
+package com.example.productcatalog.Entity;
 
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -20,14 +22,17 @@ public class Category {
     private String name;
 
     @Column
-    private boolean is_active;
+    private boolean is_active = true;
 
-    @Column
+    @CreationTimestamp
+    @Column(updatable = false)
     private LocalDateTime created_at;
 
+    @UpdateTimestamp
     @Column
     private LocalDateTime updated_at;
 
+    @OneToMany
 
     public String getName() {
         return name;
