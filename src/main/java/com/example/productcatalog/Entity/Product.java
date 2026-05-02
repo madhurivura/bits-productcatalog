@@ -22,8 +22,9 @@ public class Product {
     @Column
     private Double price;
 
-    @Column
-    private Long category_id;
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
 
     @Column
     private boolean is_active = true;
@@ -35,9 +36,6 @@ public class Product {
     @UpdateTimestamp
     @Column
     private LocalDateTime updated_at;
-
-    @OneToMany
-    @JoinColumn(name="category_id", referencedColumnName = "id")
 
     public Long getId() {
         return id;
@@ -61,14 +59,6 @@ public class Product {
 
     public void setPrice(Double price) {
         this.price = price;
-    }
-
-    public Long getCategory_id() {
-        return category_id;
-    }
-
-    public void setCategory_id(Long category_id) {
-        this.category_id = category_id;
     }
 
     public boolean isIs_active() {
@@ -95,4 +85,11 @@ public class Product {
         this.updated_at = updated_at;
     }
 
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
 }

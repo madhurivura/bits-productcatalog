@@ -1,5 +1,6 @@
 package com.example.productcatalog.Dto;
 
+import com.example.productcatalog.Entity.Category;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 
@@ -7,7 +8,7 @@ import org.springframework.stereotype.Component;
 public class ProductDto {
     String name;
     Double price;
-    Long category_id;
+    Category category;
 
     public String getName() {
         return name;
@@ -25,11 +26,11 @@ public class ProductDto {
         this.price = price;
     }
 
-    public Long getCategory_id() {
-        return category_id;
+    public Category getCategory() {
+        return category;
     }
 
-    public void setCategory_id(Long category_id) {
-        this.category_id = category_id;
+    public void setCategory(Category category) {
+        this.category = category;
     }
 }

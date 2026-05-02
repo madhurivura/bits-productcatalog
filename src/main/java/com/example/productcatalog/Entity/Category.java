@@ -6,6 +6,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table
@@ -32,7 +33,8 @@ public class Category {
     @Column
     private LocalDateTime updated_at;
 
-    @OneToMany
+    @OneToMany(mappedBy = "category")
+    private List<Product> products;
 
     public String getName() {
         return name;
@@ -74,5 +76,11 @@ public class Category {
         this.updated_at = updated_at;
     }
 
+    public List<Product> getProducts() {
+        return products;
+    }
 
+    public void setProducts(List<Product> products) {
+        this.products = products;
+    }
 }

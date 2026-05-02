@@ -1,47 +1,72 @@
-    package com.example.productcatalog.Controller;
+package com.example.productcatalog.Controller;
 
+import com.example.productcatalog.Dto.ProductDto;
+import com.example.productcatalog.Entity.Product;
+import com.example.productcatalog.Service.ProductService;
+import com.example.productcatalog.Service.CategoryService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
 
-    import com.example.productcatalog.Dto.ProductDto;
-    import com.example.productcatalog.Entity.Product;
-    import com.example.productcatalog.Repositories.ProductRepository;
-    import com.example.productcatalog.Service.ProductService;
-    import org.springframework.beans.factory.annotation.Autowired;
-    import org.springframework.http.HttpStatus;
-    import org.springframework.http.ResponseEntity;
-    import org.springframework.web.bind.annotation.*;
+@Controller
+@RequestMapping("/product")
+public class ProductController {
 
-    import java.util.HashMap;
-    import java.util.List;
-    import java.util.Map;
-    import java.util.Optional;
+    @Autowired
+    private ProductService productService;
 
-    @RestController
-    @RequestMapping("/productcatalog/products")
-    public class ProductController {
+    @Autowired
+    private CategoryService categoryService;
 
-        @Autowired
-        public ProductDto productDto;
+    @GetMapping("/add")
+    public String addForm(Model model) {
+        model.addAttribute("productDto", new ProductDto());
+        model.addAttribute("categories", categoryService.getCategories());
+        return "product-add";
+    }
 
-        @Autowired
-        public ProductService productService;
+    @PostMapping("/save")
+    public String save(@ModelAttribute ProductDto productDto) {
+        productService.createProduct(productDto);
+        return "redirect:/product/getall";
+    }
 
-        @PostMapping
-        public Product createProduct(@RequestBody ProductDto productDto){
-            return productService.createProduct(productDto);
-        }
+    @GetMapping("/getall")
+    public String getAll(Model model) {
+        model.addAttribute("products", productService.getProductsWithCategory());
+        return "product-getall";
+    }
 
-        @GetMapping
-        public List<Product> getProducts(){
-            return productService.getProducts();
-        }
-        
-        @PutMapping("/{id}")
-        public String updateProduct(@PathVariable Long id, @RequestBody ProductDto productDto){
-            return productService.updateProduct(id,productDto);
-        }
+    @GetMapping("/getbyid/{id}")
+    public String getById(@PathVariable Long id, Model model) {
+        Product product = productService.getProductById(id);
+        model.addAttribute("product", product);
+        return "product-getbyid";
+    }
 
-        @DeleteMapping("/{id}")
-        public String deleteProduct(@PathVariable Long id){
-            return productService.deleteProduct(id);
-        }
-   }
+    @GetMapping("/edit/{id}")
+    public String editForm(@PathVariable Long id, Model model) {
+        Product product = productService.getProductById(id);
+        ProductDto dto = new ProductDto();
+        dto.setName(product.getName());
+        dto.setPrice(product.getPrice());
+        dto.setCategory(product.getCategory());
+        model.addAttribute("productDto", dto);
+        model.addAttribute("productId", id);
+        model.addAttribute("categories", categoryService.getCategories());
+        return "product-edit";
+    }
+
+    @PostMapping("/update/{id}")
+    public String update(@PathVariable Long id, @ModelAttribute ProductDto productDto) {
+        productService.updateProduct(id, productDto);
+        return "redirect:/product/getall";
+    }
+
+    @GetMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
+        productService.deleteProduct(id);
+        return "redirect:/product/getall";
+    }
+}

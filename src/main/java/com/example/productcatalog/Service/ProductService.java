@@ -20,7 +20,7 @@ public class ProductService {
             Product product = new Product();
             product.setName(productDto.getName());
             product.setPrice(productDto.getPrice());
-            product.setCategory_id(productDto.getCategory_id());
+            product.setCategory(productDto.getCategory());
             productRepository.save(product);
             return product;
         } catch (RuntimeException e) {
@@ -38,7 +38,7 @@ public class ProductService {
                     Product prod = productRepository.findById(id).get();
                     prod.setName(productDto.getName());
                     prod.setPrice(productDto.getPrice());
-                    prod.setCategory_id(productDto.getCategory_id());
+                    prod.setCategory(productDto.getCategory());
 
                     productRepository.save(prod);
                     return "product has been updated";
@@ -54,5 +54,13 @@ public class ProductService {
         }else{
             return "couldn't find the product with id " + id;
         }
+    }
+
+    public Product getProductById(Long id) {
+        return productRepository.findById(id).orElse(null);
+    }
+
+    public List<Product> getProductsWithCategory() {
+        return productRepository.getProductsWithCategory();
     }
 }

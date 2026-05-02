@@ -49,4 +49,8 @@ public class CategoryService {
             return "category with id " + id + "is not found";
         }
     }
+
+    public Category getCategoryById(Long id) {
+        return categoryRepository.findById(id).orElse(null);
+    }
 }
